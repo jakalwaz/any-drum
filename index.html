@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any Drum</title>
+<meta name="description" content="Draw any closed shape and play it as a drum. The sound is worked out from the shape.">
+<meta name="theme-color" content="#c92d1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -9 18 18'%3E%3Crect x='-9' y='-9' width='18' height='18' fill='%23c92d1a'/%3E%3Cpath fill='%23fff' d='M-6-2.200L-6.500-8L-2.600-5.700L2.600-5.700L6.500-8L6-2.200L4.700 3.200L1.100 5.300L-1.100 5.300L-4.700 3.200Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 aria-label="Any Drum"></h1>
+    <p>Draw any closed shape and it becomes a drum. The sound comes from the shape itself.</p>
+    <button id="draw" class="solid" type="button">Draw a drum</button>
+  </header>
+
+  <div id="shapes" role="group" aria-label="Ready-made shapes"></div>
+
+  <section id="stage" tabindex="0" role="application" aria-label="Drum skin. Move the stick with the arrow keys and hit with Enter or space.">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <canvas id="paper" hidden aria-hidden="true"></canvas>
+    <p id="say" role="status"></p>
+  </section>
+
+  <form id="knobs" aria-label="Sound">
+    <label for="size">Size</label><input id="size" type="range" min="0" max="100"><output for="size"></output>
+    <label for="tight">Tightness</label><input id="tight" type="range" min="0" max="100"><output for="tight"></output>
+    <label for="ring">Ring</label><input id="ring" type="range" min="0" max="100"><output for="ring"></output>
+    <label for="stick">Stick</label><input id="stick" type="range" min="0" max="100"><output for="stick"></output>
+    <fieldset id="skins"><legend>Skin</legend></fieldset>
+    <label for="loud">Volume</label><input id="loud" type="range" min="0" max="100" value="70"><output for="loud"></output>
+  </form>
+
+  <div id="extras" role="group" aria-label="View and share">
+    <button id="sand" type="button" aria-pressed="false">Sprinkle sand</button>
+    <button id="above" type="button" aria-pressed="false">Look from above</button>
+    <button id="save-hit" type="button">Save hit</button>
+    <button id="link" type="button">Copy link</button>
+  </div>
+
+  <section id="tones" aria-labelledby="tones-title">
+    <div class="line"><h2 id="tones-title">Tones</h2><p id="tone-text"></p>
+      <button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+    <canvas id="comb" tabindex="0" role="slider" aria-label="Pure tone" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0"></canvas>
+  </section>
+
+  <section id="loop" aria-labelledby="loop-title">
+    <div class="line"><h2 id="loop-title">Beat</h2><button id="play" class="solid" type="button">Play</button>
+      <label class="tempo">Tempo <input id="tempo" type="range" min="60" max="180" value="104"><output for="tempo"></output></label>
+      <button id="add" type="button">Add this drum</button><button id="save-loop" type="button">Save beat</button></div>
+    <div id="rows"></div>
+  </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
